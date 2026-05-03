@@ -1,0 +1,484 @@
+/* App specific layout */
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* --- LOGIN PAGE --- */
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.login-bg-shape {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: 0;
+  opacity: 0.5;
+}
+
+.shape-1 {
+  width: 400px;
+  height: 400px;
+  background: var(--accent-cyan);
+  top: -100px;
+  left: -100px;
+}
+
+.shape-2 {
+  width: 300px;
+  height: 300px;
+  background: var(--accent-pink);
+  bottom: -50px;
+  right: -50px;
+}
+
+.shape-3 {
+  width: 250px;
+  height: 250px;
+  background: var(--accent-purple);
+  top: 40%;
+  left: 40%;
+  border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+}
+
+.login-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 450px;
+  padding: 3rem 2.5rem;
+  text-align: center;
+  border: 1px solid rgba(0, 240, 255, 0.2);
+  box-shadow: 0 0 40px rgba(0, 0, 0, 0.5), inset 0 0 20px rgba(0, 240, 255, 0.05);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-card:hover {
+  box-shadow: 0 0 50px rgba(0, 240, 255, 0.15), inset 0 0 20px rgba(0, 240, 255, 0.1);
+  transform: translateY(-5px);
+}
+
+.login-icon-wrapper {
+  display: inline-flex;
+  padding: 1.5rem;
+  background: rgba(10, 10, 10, 0.8);
+  border-radius: 50%;
+  margin-bottom: 1.5rem;
+  border: 2px solid var(--accent-cyan);
+  box-shadow: 0 0 20px rgba(0, 240, 255, 0.3);
+  animation: pulse-glow 3s infinite;
+}
+
+.login-title {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.login-subtitle {
+  color: var(--text-secondary);
+  margin-bottom: 2.5rem;
+  font-size: 0.95rem;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.input-group {
+  position: relative;
+}
+
+.login-input {
+  width: 100%;
+  padding: 1rem 1.5rem;
+  background: rgba(0, 0, 0, 0.5);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: white;
+  font-size: 1rem;
+  outline: none;
+  transition: var(--transition-fast);
+}
+
+.login-input:focus {
+  border-color: var(--accent-cyan);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+}
+
+.login-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  background: linear-gradient(135deg, var(--accent-cyan), var(--accent-purple));
+  color: white;
+  font-weight: 600;
+  font-size: 1.1rem;
+  border-radius: 12px;
+  transition: var(--transition-fast);
+  text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.login-button:not(:disabled):hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(0, 240, 255, 0.3);
+}
+
+.login-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  filter: grayscale(0.5);
+}
+
+/* --- DASHBOARD APP --- */
+
+/* Header / Hero */
+.hero-section {
+  padding: 6rem 2rem 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-title {
+  font-size: 4.5rem;
+  margin-bottom: 1rem;
+  letter-spacing: -1px;
+  text-transform: uppercase;
+}
+
+.hero-subtitle {
+  font-size: 1.25rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto 2rem;
+  line-height: 1.6;
+}
+
+/* Main Content */
+.main-content {
+  flex: 1;
+  padding: 2rem 0 6rem;
+  display: flex;
+  gap: 3rem;
+}
+
+/* Timeline Layout */
+.timeline-container {
+  flex: 1;
+  position: relative;
+  padding: 2rem 0;
+}
+
+.timeline-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 24px;
+  width: 4px;
+  background: linear-gradient(to bottom, var(--accent-cyan), var(--accent-pink));
+  border-radius: 4px;
+  opacity: 0.2;
+}
+
+.timeline-item {
+  position: relative;
+  padding-left: 4.5rem;
+  margin-bottom: 3rem;
+  cursor: pointer;
+  transition: var(--transition-normal);
+  opacity: 0.5;
+  filter: grayscale(0.8);
+}
+
+.timeline-item:hover {
+  opacity: 0.8;
+  filter: grayscale(0.3);
+  transform: translateX(5px);
+}
+
+.timeline-item.active {
+  opacity: 1;
+  filter: grayscale(0);
+  transform: translateX(15px);
+}
+
+.timeline-node {
+  position: absolute;
+  left: 14px;
+  top: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--bg-secondary);
+  border: 4px solid var(--text-secondary);
+  transition: var(--transition-normal);
+  z-index: 1;
+}
+
+.timeline-item.active .timeline-node {
+  animation: pulse-glow 2s infinite;
+}
+
+.timeline-content h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+  transition: color var(--transition-fast);
+}
+
+.timeline-item.active .timeline-content h3 {
+  text-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+.timeline-content p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Detail View */
+.detail-view-container {
+  flex: 1.5;
+  position: sticky;
+  top: 2rem;
+  height: calc(100vh - 4rem);
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-card {
+  flex: 1;
+  padding: 3.5rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  border-left: 1px solid rgba(255,255,255,0.1);
+  transition: box-shadow var(--transition-normal), border-color var(--transition-normal);
+}
+
+.detail-card-bg-icon {
+  position: absolute;
+  right: -5%;
+  bottom: -5%;
+  width: 350px;
+  height: 350px;
+  opacity: 0.03;
+  color: white;
+  z-index: 0;
+  transform: rotate(-15deg);
+}
+
+.detail-content {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+}
+
+.detail-header {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.detail-icon-wrapper {
+  background: rgba(0, 0, 0, 0.5);
+  padding: 1.25rem;
+  border-radius: 20px;
+  box-shadow: inset 0 0 20px rgba(255,255,255,0.05);
+}
+
+.detail-title {
+  font-size: 2.8rem;
+  text-shadow: 0 0 20px rgba(0,0,0,0.8);
+}
+
+.detail-description {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  margin-bottom: 2.5rem;
+}
+
+.detail-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.detail-step-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  background: rgba(0, 0, 0, 0.4);
+  padding: 1.5rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  transition: var(--transition-normal);
+  backdrop-filter: blur(4px);
+}
+
+.detail-step-item:hover {
+  background: rgba(0, 0, 0, 0.6);
+  transform: translateY(-4px) scale(1.02);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.step-number {
+  color: #000;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 1rem;
+  flex-shrink: 0;
+  box-shadow: 0 0 15px currentColor;
+}
+
+.step-text h4 {
+  font-size: 1.2rem;
+  margin-bottom: 0.35rem;
+  color: white;
+}
+
+.step-text p {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Animated Visualization */
+.visualization-area {
+  margin-top: 3rem;
+  height: 220px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 0 30px rgba(0,0,0,0.8);
+}
+
+/* Same animation code as before, just kept intact since it uses variables */
+.anim-ballot-box {
+  width: 80px;
+  height: 100px;
+  border: 4px solid var(--accent-cyan);
+  border-radius: 8px 8px 12px 12px;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  box-shadow: 0 0 20px rgba(0,240,255,0.2), inset 0 0 10px rgba(0,240,255,0.2);
+}
+
+.anim-ballot-slot {
+  width: 40px;
+  height: 6px;
+  background: var(--accent-cyan);
+  margin-top: 15px;
+  border-radius: 3px;
+  box-shadow: 0 0 10px var(--accent-cyan);
+}
+
+.anim-paper {
+  position: absolute;
+  width: 30px;
+  height: 40px;
+  background: white;
+  top: -50px;
+  border-radius: 2px;
+  animation: dropPaper 2s infinite ease-in;
+  box-shadow: 0 0 10px white;
+}
+
+.anim-paper::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 5px;
+  width: 20px;
+  height: 2px;
+  background: #ccc;
+  box-shadow: 0 6px 0 #ccc, 0 12px 0 #ccc;
+}
+
+@keyframes dropPaper {
+  0% { top: -60px; opacity: 0; transform: scale(0.8) rotate(-5deg); }
+  20% { opacity: 1; transform: scale(1) rotate(0deg); }
+  80% { top: 10px; opacity: 1; }
+  100% { top: 20px; opacity: 0; }
+}
+
+.anim-person {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  position: absolute;
+  bottom: 20px;
+  animation: walkQueue 4s infinite linear;
+  box-shadow: 0 0 20px currentColor;
+}
+
+@keyframes walkQueue {
+  0% { left: -50px; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { left: calc(100% + 50px); opacity: 0; }
+}
+
+.anim-speech-bubble {
+  position: absolute;
+  top: -40px;
+  left: 20px;
+  background: white;
+  color: black;
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: bold;
+  opacity: 0;
+  animation: showBubble 4s infinite linear;
+  box-shadow: 0 0 15px white;
+}
+
+@keyframes showBubble {
+  0%, 30% { opacity: 0; transform: translateY(10px); }
+  40%, 60% { opacity: 1; transform: translateY(0); }
+  70%, 100% { opacity: 0; transform: translateY(-10px); }
+}
+
+@media (max-width: 968px) {
+  .main-content {
+    flex-direction: column;
+  }
+  .detail-view-container {
+    position: static;
+    height: auto;
+  }
+  .hero-title {
+    font-size: 3.5rem;
+  }
+}
